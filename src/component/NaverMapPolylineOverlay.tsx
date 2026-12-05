@@ -65,6 +65,7 @@ export const NaverMapPolylineOverlay = ({
   capType = 'Round',
   joinType = 'Round',
   color = 'black',
+  pattern = [],
   onTap,
 }: NaverMapPolylineOverlayProps) => {
   if (coords) {
@@ -87,6 +88,7 @@ export const NaverMapPolylineOverlay = ({
       color={processColor(color) as number}
       capType={capType}
       joinType={joinType}
+      pattern={pattern}
       onTapOverlay={onTap}
     />
   );
