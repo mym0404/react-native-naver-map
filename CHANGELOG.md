@@ -1,5 +1,11 @@
 # @mj-studio/react-native-naver-map
 
+## 2.11.1
+
+### Patch Changes
+
+- 1daf550: Forward `NaverMapPolylineOverlay`'s `pattern` to the native map on iOS and Android, and restore a solid line when the pattern is removed.
+
 ## 2.11.0
 
 ### Minor Changes
