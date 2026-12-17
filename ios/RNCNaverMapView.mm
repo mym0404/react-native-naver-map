@@ -125,6 +125,14 @@ using namespace facebook::react;
     [self.map setIndoorMapEnabled:next.isIndoorEnabled];
   if (prev.isNightModeEnabled != next.isNightModeEnabled)
     [self.map setNightModeEnabled:next.isNightModeEnabled];
+  if (prev.mapType != next.mapType || prev.isNightModeEnabled != next.isNightModeEnabled) {
+    // The SDK keeps the light background in night mode, which only the Navi type supports.
+    const BOOL isNight = next.isNightModeEnabled && next.mapType == RNCNaverMapViewMapType::Navi;
+    self.map.backgroundColor =
+        isNight ? NMFDefaultBackgroundDarkColor : NMFDefaultBackgroundLightColor;
+    self.map.backgroundImage =
+        isNight ? NMFMapView.defaultBackgroundDarkImage : NMFMapView.defaultBackgroundLightImage;
+  }
   if (prev.isLiteModeEnabled != next.isLiteModeEnabled)
     [self.map setLiteModeEnabled:next.isLiteModeEnabled];
   if (prev.lightness != next.lightness)
