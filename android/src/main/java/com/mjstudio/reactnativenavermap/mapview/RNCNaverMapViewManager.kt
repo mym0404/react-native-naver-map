@@ -112,6 +112,11 @@ class RNCNaverMapViewManager(
             fpsLimit(fps)
           }
         }
+        // Covers the frames drawn before the map is ready and the props are applied.
+        if (initialProps?.getBoolean("isNightModeEnabled", false) == true && initialProps.getString("mapType") == "Navi") {
+          backgroundColor(NaverMap.DEFAULT_BACKGROUND_COLOR_DARK)
+          backgroundResource(NaverMap.DEFAULT_BACKGROUND_DRWABLE_DARK)
+        }
       }
     return super.createViewInstance(reactTag, reactContext, initialProps, stateWrapper)
   }
@@ -227,6 +232,7 @@ class RNCNaverMapViewManager(
           "None" -> None
           else -> Basic
         }
+      it.updateBackground()
     }
   }
 
@@ -370,6 +376,16 @@ class RNCNaverMapViewManager(
     value: Boolean,
   ) = view.withMap {
     it.isNightModeEnabled = value
+    it.updateBackground()
+  }
+
+  // The SDK keeps the light background in night mode, which only the Navi type supports.
+  private fun NaverMap.updateBackground() {
+    val isNight = isNightModeEnabled && mapType == Navi
+    backgroundColor = if (isNight) NaverMap.DEFAULT_BACKGROUND_COLOR_DARK else NaverMap.DEFAULT_BACKGROUND_COLOR_LIGHT
+    setBackgroundResource(
+      if (isNight) NaverMap.DEFAULT_BACKGROUND_DRWABLE_DARK else NaverMap.DEFAULT_BACKGROUND_DRWABLE_LIGHT,
+    )
   }
 
   @ReactProp(name = "isLiteModeEnabled")
