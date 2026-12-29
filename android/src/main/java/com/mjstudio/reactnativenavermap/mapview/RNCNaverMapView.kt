@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.net.Uri
 import android.view.View
-import android.view.ViewGroup
 import com.facebook.react.bridge.ReadableMap
 import com.facebook.react.bridge.UiThreadUtil
 import com.facebook.react.uimanager.PixelUtil
@@ -26,6 +25,7 @@ import com.mjstudio.reactnativenavermap.overlay.marker.RNCNaverMapMarker
 import com.mjstudio.reactnativenavermap.util.emitEvent
 import com.mjstudio.reactnativenavermap.util.image.RNCNaverMapTaggedImageRenderer
 import com.mjstudio.reactnativenavermap.util.view.ViewAttacherGroup
+import com.mjstudio.reactnativenavermap.util.view.detachForReattachment
 import com.naver.maps.map.CameraUpdate.REASON_CONTROL
 import com.naver.maps.map.CameraUpdate.REASON_GESTURE
 import com.naver.maps.map.CameraUpdate.REASON_LOCATION
@@ -352,7 +352,7 @@ class RNCNaverMapView(
     overlays.add(index, child)
     val visibility = child.visibility
     child.visibility = INVISIBLE
-    (child.parent as? ViewGroup)?.removeView(child)
+    child.detachForReattachment()
     attacherGroup!!.addView(child)
     child.visibility = visibility
   }

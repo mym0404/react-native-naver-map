@@ -19,6 +19,7 @@ import com.mjstudio.reactnativenavermap.util.image.RNCNaverMapImageRenderableOve
 import com.mjstudio.reactnativenavermap.util.px
 import com.mjstudio.reactnativenavermap.util.view.TrackableView
 import com.mjstudio.reactnativenavermap.util.view.ViewChangesTracker
+import com.mjstudio.reactnativenavermap.util.view.detachForReattachment
 import com.naver.maps.map.NaverMap
 import com.naver.maps.map.overlay.Marker
 import com.naver.maps.map.overlay.OverlayImage
@@ -69,6 +70,7 @@ class RNCNaverMapMarker(
     view: View,
     index: Int,
   ) {
+    view.detachForReattachment()
     super.addView(view, index)
     isImageSetFromSubview = true
     if (view.layoutParams == null) {

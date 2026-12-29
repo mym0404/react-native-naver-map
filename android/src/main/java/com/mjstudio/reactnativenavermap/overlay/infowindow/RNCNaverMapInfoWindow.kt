@@ -10,6 +10,7 @@ import com.facebook.react.uimanager.ThemedReactContext
 import com.mjstudio.reactnativenavermap.module.RNCNaverMapInfoWindowRegistry
 import com.mjstudio.reactnativenavermap.overlay.RNCNaverMapOverlay
 import com.mjstudio.reactnativenavermap.util.px
+import com.mjstudio.reactnativenavermap.util.view.detachForReattachment
 import com.naver.maps.map.NaverMap
 import com.naver.maps.map.overlay.InfoWindow
 import com.naver.maps.map.overlay.OverlayImage
@@ -84,6 +85,7 @@ class RNCNaverMapInfoWindow(
     view: View,
     index: Int,
   ) {
+    view.detachForReattachment()
     super.addView(view, index)
     contentView = view
     scheduleInvalidation()
